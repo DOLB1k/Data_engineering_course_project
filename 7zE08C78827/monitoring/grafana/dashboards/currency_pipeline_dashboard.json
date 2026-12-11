@@ -1,0 +1,59 @@
+{
+  "title": "Currency Pipeline",
+  "uid": "currency-pipeline",
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Успешные запуски DAG",
+      "targets": [
+        {
+          "expr": "sum(airflow_dagrun_duration_success_seconds_count)",
+          "legendFormat": "success"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Неудачные запуски DAG",
+      "targets": [
+        {
+          "expr": "sum(airflow_dagrun_duration_failed_seconds_count)",
+          "legendFormat": "failed"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Длительность задач",
+      "targets": [
+        {
+          "expr": "airflow_task_duration_seconds",
+          "legendFormat": "{{dag_id}} / {{task_id}}"
+        }
+      ],
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      }
+    }
+  ]
+}
